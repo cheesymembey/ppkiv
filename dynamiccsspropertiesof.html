@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        :root{
+    /*default value for the custom property */
+    --brand-color: #8fbc8f;
+        }
+ 
+        .header-section {
+            background-color: var(--brand-color);
+            padding: 15x;
+            border-bottom: 2px solid var(--brand-color);
+            color: white;
+        }
+        .highlight {
+            background-color: yellow;
+            padding: 10px;
+            border: 2px solid orange;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="theme-changer">
+            <button onclick="changeTheme('teal')">Teal Theme</button>
+            <button onclick="changeTheme('salmon')">Salmon Theme</button>
+        </button>
+    </div>
+    <div class="card">
+        <h2>Dynamic styling</h2>
+        <p>The background of the header and the border below will change.</p>
+        <div class="header-section">
+            Section-header
+        </div>
+    </div>
+    <p id="highlight-text">This text can be highlighted.</p>
+    <button onclick="toggleHighlight()">Toggle Highlight</button>
+    <script>
+        function changeTheme(color) {
+            // Update the CSS variables value on the root element
+            document.documentElement.style.setProperty('--brand-color',color);
+        }
+        function toggleHighlight() {
+             const element = document.getElementById("highlight-text");
+             //Adds the 'highlight' class  if there its  not there,removes it if it is
+             element.classList.toggle("highlight");
+        }
+        
+
+    </script>
+</body>
+</html>
